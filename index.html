@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adrenaline Rush - Premium Bikes & Motorcycle Sales</title>
+  <style>
+    /* ===== Global Styles ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f4f6f8;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    img,
+    a {
+      max-width: 100%;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== Header ===== */
+    header {
+      background: linear-gradient(90deg, #333, #555);
+      color: #fff;
+      text-align: center;
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 28px;
+      letter-spacing: 2px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    /* ===== Navigation ===== */
+    nav {
+      position: relative;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 500;
+      color: #fff;
+      display: block;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      background: #ff9800;
+      transform: scale(1.1);
+    }
+
+    /* ===== Hamburger Menu (Checkbox Toggle) ===== */
+    input[type="checkbox"] {
+      display: none;
+    }
+
+    label.hamburger {
+      display: none;
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 30px;
+      height: 25px;
+      cursor: pointer;
+      z-index: 1100;
+    }
+
+    label.hamburger span {
+      width: 100%;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+      margin: 4px 0;
+      transition: 0.3s;
+    }
+
+    input[type="checkbox"]:checked+label span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    input[type="checkbox"]:checked+label span:nth-child(2) {
+      opacity: 0;
+    }
+
+    input[type="checkbox"]:checked+label span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* ===== Mobile Navigation ===== */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        text-align: center;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      input[type="checkbox"]:checked~nav ul {
+        display: flex;
+      }
+
+      label.hamburger {
+        display: flex;
+      }
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      position: relative;
+      background: url("harley.jpg") center/cover no-repeat;
+      height: 85vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      padding: 0 20px;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: #f8f9fa;
+    }
+
+    .hero-btn {
+      padding: 12px 25px;
+      margin: 8px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: .3s;
+      font-size: 1rem;
+    }
+
+    .hero-btn.primary {
+      background: #ff9800;
+      color: #fff;
+    }
+
+    .hero-btn.primary:hover {
+      background: #e68900;
+      transform: scale(1.05);
+    }
+
+    .hero-btn.secondary {
+      background: transparent;
+      border: 2px solid #ff9800;
+      color: #ff9800;
+    }
+
+    .hero-btn.secondary:hover {
+      background: #ff9800;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* ===== Main Sections ===== */
+    main {
+      padding: 50px 10%;
+    }
+
+    section {
+      margin-bottom: 60px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    section h2 {
+      font-size: 28px;
+      color: #222;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    section h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #ff9800;
+      margin: 8px auto 0;
+    }
+
+    section p {
+      font-size: 16px;
+      color: #555;
+      margin: 0 auto 30px;
+      max-width: 600px;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .bike-item,
+    .service-card,
+    .accessory-card,
+    .card,
+    .feature {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      transition: .3s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+      width: 280px;
+    }
+
+    .bike-item:hover,
+    .service-card:hover,
+    .accessory-card:hover,
+    .card:hover,
+    .feature:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .15);
+    }
+
+    .bike-item button,
+    .accessory-card button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      background: #ff9800;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .3s;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .bike-item button:hover,
+    .accessory-card button:hover {
+      background: #e68900;
+      transform: scale(1.05);
+    }
+
+    .service-card img,
+    .accessory-card img,
+    .card img {
+      border-radius: 8px;
+      margin-bottom: 15px;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: .3s ease-in-out;
+    }
+
+    /* ===== CTA & Features ===== */
+    .section {
+      background: rgba(0, 0, 0, .7);
+      padding: 80px 20px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .section h1 {
+      font-size: 42px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .section p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 10px;
+      transition: .3s;
+    }
+
+    .btn-red {
+      background: #e63946;
+      color: #fff;
+    }
+
+    .btn-red:hover {
+      background: #c81d25;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #e63946;
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      background: #e63946;
+      color: #fff;
+    }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .feature {
+      background: #111;
+      color: #fff;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, .4);
+    }
+
+    .feature img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .feature p {
+      padding: 15px;
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .customer-care {
+      background: linear-gradient(90deg, #e63946, #d62828);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 180px;
+      font-size: 28px;
+      font-weight: bold;
+      text-align: center;
+      padding: 10px;
+      color: #fff;
+      transition: .3s;
+    }
+
+    .customer-care:hover {
+      transform: scale(1.05);
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 50px 80px;
+      background: #000;
+      flex-wrap: wrap;
+      color: #fff;
+    }
+
+    .footer-column {
+      flex: 1;
+      min-width: 220px;
+      margin: 20px;
+    }
+
+    .footer h3 {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .footer p {
+      font-size: 14px;
+      color: #bbb;
+      line-height: 1.6;
+    }
+
+    .footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer ul li a {
+      color: #bbb;
+      transition: .3s;
+    }
+
+    .footer ul li a:hover {
+      color: #e63946;
+    }
+
+    .newsletter input {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      background: #111;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .newsletter button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: #e63946;
+      color: #fff;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .newsletter button:hover {
+      background: #c81d25;
+    }
+
+    .footer-column.full {
+      flex-basis: 100%;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    /* ===== Responsive ===== */
+    @media(max-width: 900px) {
+      main {
+        padding: 30px 5%;
+      }
+
+      .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 30px;
+      }
+
+      .footer-column {
+        margin: 15px 0;
+      }
+
+      .features {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    @media(max-width: 768px) {
+      label.hamburger {
+        display: flex;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin: 0 auto;
+        gap: 12px;
+      }
+
+      input[type="checkbox"]:checked~nav ul {
+        display: flex;
+      }
+    }
+
+    @media(max-width:600px) {
+      header h1 {
+        font-size: 22px;
+      }
+
+      .hero {
+        height: 70vh;
+      }
+
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Adrenaline Rush</h1>
+    <!-- Hamburger toggle -->
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="sale.html">Sales</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="testimonial.html">Testimonials</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Unleash The Power Within</h1>
+      <p>Ride the world’s most powerful bikes and feel the adrenaline rush like never before.</p>
+      <button class="hero-btn primary">Explore Bikes</button>
+      <button class="hero-btn secondary">Book a Test Ride</button>
+    </div>
+  </section>
+
+  <main>
+    <!-- Featured Bikes -->
+    <section id="wrapper">
+      <div class="section-header">
+        <h2>Featured Bikes In The House!!!</h2>
+        <p>Which Will Make Your HeartBeat Fast!!!</p>
+      </div>
+      <div class="card-container">
+        <div class="bike-item">
+          <img src="duca.jpg" alt="Ducati Panigale V4">
+          <h5>Ducati Panigale V4</h5>
+          <p>Engine: 998cc Desmosedici Stradale R V4, Euro 5+ approved Max Power: 218 hp (standard); 239 hp (with
+            race exhaust) at 15,500 - 16,000 rpm Engine Speed: Rev limit of 18,250 rpm</p>
+          <p>&#8377; 30,00,000</p>
+          <button>Add To Cart</button>
+        </div>
+        <div class="bike-item">
+          <img src="bmw.jpg" alt="BMW S1000RR">
+          <h5>BMW S1000RR</h5>
+          <p>Engine: 999cc, water/oil-cooled, 4-stroke, in-line 4-cylinder. Power: Approximately 154 kW (210 hp) at
+            13,750 rpm. Torque: 113 Nm at 11,000 rpm.Weight: Around 197 kg (kerb weight) Fuel Tank Capacity: 16.5
+            liters</p>
+          <p>&#8377; 30,00,000</p>
+          <button>Add To Cart</button>
+        </div>
+        <div class="bike-item">
+          <img src="suzuki.jpg" alt="Suzuki GSXR1000">
+          <h5>Suzuki GSXR1000</h5>
+          <p>Displacement: 999.8 cc Power: ~196-202 bhp (195-202 PS) Torque: ~117-118 Nm (81 lb-ft) Fuel Capacity: ~16
+            L (4.2 US gal) Front Brakes: Twin disc with ABS.Curb Mass: 203 kg (448 lbs) Seat Height: 825 mm (32.5
+            in)</p>
+          <p>&#8377; 30,00,000</p>
+          <button>Add To Cart</button>
+        </div>
+        <div class="bike-item">
+          <img src="r1m.jpg" alt="Yamaha R1M">
+          <h5>Yamaha R1M</h5>
+          <p>Engine cc (Displacement) 998 cc Maximum Power 200 HP @ 13,500 rpm Maximum Torque 113.3 Nm @ 11,500
+            rpm.Transmission: 6-speed gearbox with a quickshifter for clutchless upshifts and downshifts.</p>
+          <p>&#8377; 30,00,000</p>
+          <button>Add To Cart</button>
+        </div>
+      </div>
+    </section>
+    <!-- ===== Services ===== -->
+    <section id="bike-services">
+      <div class="section-header">
+        <h2>Our Bike Services</h2>
+        <p>We offer professional services to keep your bike in top condition.</p>
+      </div>
+      <div class="card-container">
+        <div class="service-card">
+          <img src="oil.jpg" alt="Oil Change">
+          <h3>Oil Change</h3>
+          <p>Regular oil and filter changes to keep engines running smooth.</p>
+        </div>
+        <div class="service-card">
+          <img src="brake.jpg" alt="Brake Service">
+          <h3>Brake Service</h3>
+          <p>Brake checks, replacements, and adjustments for your safety.</p>
+        </div>
+        <div class="service-card">
+          <img src="tyre.webp" alt="Wheel & Tire Care">
+          <h3>Wheel & Tire Care</h3>
+          <p>Alignment, balancing, and tire replacements for smooth rides.</p>
+        </div>
+        <div class="service-card">
+          <img
+            src="https://plus.unsplash.com/premium_photo-1664299577623-8c7ef6d2b42b?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0"
+            alt="Engine Repair">
+          <h3>Engine Repair</h3>
+          <p>Professional engine diagnostics and repairs to ensure smooth performance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Accessories Section ===== -->
+    <section id="accessories">
+      <div class="section-header">
+        <h2>Bike Accessories</h2>
+        <p>Enhance your riding experience with premium gear and add-ons.</p>
+      </div>
+      <div class="card-container">
+        <div class="accessory-card">
+          <img src="helmet.jpg" alt="Racing Helmet">
+          <h4>Racing Helmet</h4>
+          <p>Lightweight, aerodynamic, and built for ultimate protection.</p>
+          <button>Add to Cart</button>
+        </div>
+        <div class="accessory-card">
+          <img src="gloves.webp" alt="Rider Gloves">
+          <h4>Rider Gloves</h4>
+          <p>Superior grip and comfort for both long rides and races.</p>
+          <button>Add to Cart</button>
+        </div>
+        <div class="accessory-card">
+          <img src="jacket.webp" alt="Rider Jacket">
+          <h4>Rider Jacket</h4>
+          <p>Stylish, durable leather jackets with safety padding.</p>
+          <button>Add to Cart</button>
+        </div>
+        <div class="accessory-card">
+          <img src="boot.jpeg" alt="Rider Boots">
+          <h4>Rider Boots</h4>
+          <p>Comfortable and strong boots for protection and stability.</p>
+          <button>Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Testimonials ===== -->
+    <section id="testimonials">
+      <div class="section-header">
+        <h2>Rider Testimonials</h2>
+        <p>Hear what our riders have to say about their experience!</p>
+      </div>
+      <div class="card-container">
+        <div class="card">
+          <img src="bike5.png" alt="Rider 1">
+          <h4>Rahul Sharma</h4>
+          <p>"The Ducati Panigale is a dream! Smooth ride and amazing power!"</p>
+        </div>
+        <div class="card">
+          <img src="bike2.avif" alt="Rider 2">
+          <h4>Priya Verma</h4>
+          <p>"BMW S1000RR is pure thrill! Perfect for city and track."</p>
+        </div>
+        <div class="card">
+          <img src="bike6.jpeg" alt="Rider 3">
+          <h4>Aditya Singh</h4>
+          <p>"Excellent service and bike condition. Highly recommend Adrenaline Rush!"</p>
+        </div>
+        <div class="card">
+          <img src="bike4.jpeg" alt="Rider 4">
+          <h4>Neha Patil</h4>
+          <p>"The accessories and gear are top-notch. Love the helmet and jacket."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA Section ===== -->
+    <section id="cta">
+      <div class="section">
+        <h1>Ready to Ride?</h1>
+        <p>Experience the thrill of premium motorcycles. Exclusive deals waiting for you.</p>
+        <button class="btn btn-red">Shop Now</button>
+        <button class="btn btn-outline">Book Service</button>
+        <div class="features">
+          <div class="feature"><img src="hd.jpg" alt="Premium Selection">
+            <p>Premium Selection</p>
+          </div>
+          <div class="feature"><img src="hd2.jpg" alt="Expert Support">
+            <p>Expert Support</p>
+          </div>
+          <div class="feature customer-care"><span>24/7<br>Customer Care</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-column">
+      <h3>Adrenaline Rush</h3>
+      <p>Premium motorcycles for thrill-seekers</p>
+    </div>
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="sale.html">Sale</a></li>
+        <li><a href="service.html">Service</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="register.html">Login</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h3>Contact Us</h3>
+      <p>Email: <a href="mailto:parthkawad@mywebsite.com">parthkawad@mywebsite.com</a></p>
+      <p>Phone: +91 9503216885</p>
+      <p>Address: Pune, Maharashtra, India</p>
+    </div>
+    <div class="footer-column">
+      <h3>Newsletter</h3>
+      <div class="newsletter">
+        <input type="email" placeholder="Enter your email">
+        <button>Subscribe</button>
+      </div>
+    </div>
+    <div class="footer-column full">
+      <p>&copy; 2025 Adrenaline Rush. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+
+</html>

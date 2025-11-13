@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Adrenaline Rush</title>
+  <style>
+    /* ===== Global Styles ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f4f6f8;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ===== Header ===== */
+    header {
+      background: linear-gradient(90deg, #333, #555);
+      color: #fff;
+      text-align: center;
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 28px;
+      letter-spacing: 2px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    /* ===== Navigation ===== */
+    nav {
+      position: relative;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 500;
+      color: #fff;
+      display: block;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      background: #ff9800;
+      transform: scale(1.1);
+    }
+
+    /* ===== Hamburger Menu (Checkbox Toggle) ===== */
+    input[type="checkbox"] {
+      display: none;
+    }
+
+    label.hamburger {
+      display: none;
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 30px;
+      height: 25px;
+      cursor: pointer;
+      z-index: 1100;
+    }
+
+    label.hamburger span {
+      width: 100%;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+      margin: 4px 0;
+      transition: 0.3s;
+    }
+
+    input[type="checkbox"]:checked + label span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    input[type="checkbox"]:checked + label span:nth-child(2) {
+      opacity: 0;
+    }
+
+    input[type="checkbox"]:checked + label span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* ===== Mobile Navigation ===== */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        text-align: center;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      input[type="checkbox"]:checked ~ nav ul {
+        display: flex;
+      }
+
+      label.hamburger {
+        display: flex;
+      }
+    }
+
+    /* ===== About Section (as cards like Accessories) ===== */
+    main {
+      padding: 50px 10%;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-size: 28px;
+      color: #222;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #ff9800;
+      margin: 8px auto 0;
+    }
+
+    p {
+      font-size: 16px;
+      color: #555;
+      margin: 0 auto 30px;
+      max-width: 600px;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .about-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      transition: .3s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+      width: 280px;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .15);
+    }
+
+    .about-card img {
+      border-radius: 8px;
+      margin-bottom: 15px;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: .3s ease-in-out;
+    }
+
+    .about-card img:hover {
+      transform: scale(1.05);
+    }
+
+    .about-card h4 {
+      color: #ff9800;
+      margin-bottom: 10px;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #000;
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: #ff9800;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: #e63946;
+    }
+
+    /* ===== Responsive ===== */
+    @media(max-width:900px) {
+      main {
+        padding: 30px 5%;
+      }
+    }
+
+    @media(max-width:600px) {
+      header h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Adrenaline Rush</h1>
+
+    <!-- Hamburger toggle -->
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="sale.html">Sales</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="testimonial.html">Testimonials</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="section-header">
+      <h2>About Adrenaline Rush</h2>
+      <p>We are passionate about motorcycles and dedicated to delivering the ultimate riding experience.</p>
+    </div>
+
+    <div class="card-container">
+      <div class="about-card">
+        <img src="miss.png" alt="Our Mission">
+        <h4>Our Mission</h4>
+        <p>To bring adrenaline and excitement to riders everywhere with high-quality motorcycles and exceptional services.</p>
+      </div>
+
+      <div class="about-card">
+        <img src="visi.png" alt="Our Vision">
+        <h4>Our Vision</h4>
+        <p>To be the top choice for motorcycle enthusiasts seeking premium bikes, reliability, and performance.</p>
+      </div>
+
+      <div class="about-card">
+        <img src="team.png" alt="Our Team">
+        <h4>Our Team</h4>
+        <p>A passionate team of motorcycle experts, mechanics, and enthusiasts dedicated to providing the best service and advice.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Adrenaline Rush. All rights reserved. | <a href="index.html">Back to Home</a></p>
+  </footer>
+
+</body>
+</html>
